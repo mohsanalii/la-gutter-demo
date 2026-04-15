@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProGutter — Expert Gutter Cleaning & Repair</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a0f1e;
+    --navy2: #111827;
+    --sky: #1e90ff;
+    --sky2: #38beff;
+    --gold: #f5a623;
+    --white: #f8f9ff;
+    --gray: #8a94a8;
+    --light: #e8ecf7;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--sky); }
+  nav ul { display: flex; gap: 36px; list-style: none; }
+  nav ul a { color: var(--gray); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--sky); color: #fff; padding: 10px 22px;
+    border-radius: 6px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--sky2); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(30,144,255,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(245,166,35,0.06) 0%, transparent 60%);
+  }
+  /* Grid lines */
+  .grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(30,144,255,0.12); border: 0.5px solid rgba(30,144,255,0.3);
+    color: var(--sky2); font-size: 12px; font-weight: 500; letter-spacing: 1px;
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--sky2); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(62px, 9vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  h1 .line2 { color: var(--sky); display: block; }
+  h1 .line3 { color: var(--gold); display: block; }
+
+  .hero-sub {
+    font-size: 17px; color: var(--gray); line-height: 1.7; max-width: 480px;
+    margin-bottom: 40px; font-weight: 300;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.7s 0.25s ease both; }
+  .btn-primary {
+    background: var(--sky); color: #fff; padding: 15px 32px;
+    border-radius: 8px; font-size: 15px; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--sky2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(30,144,255,0.35); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--white); padding: 15px 32px;
+    border-radius: 8px; font-size: 15px; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); }
+
+  /* 3D rotating house illustration */
+  .hero-visual {
+    position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+    width: min(42vw, 520px); pointer-events: none;
+    z-index: 1;
+  }
+  .house-3d {
+    width: 100%; aspect-ratio: 1;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0) rotateY(0deg)} 50%{transform:translateY(-18px) rotateY(4deg)} }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Stats bar */
+  .stats-bar {
+    position: relative; z-index: 2;
+    display: flex; gap: 0; flex-wrap: wrap;
+    border: 0.5px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    margin: 64px 5% 0;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+  }
+  .stat {
+    flex: 1; min-width: 140px;
+    padding: 28px 32px;
+    border-right: 0.5px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px; letter-spacing: 1px;
+    color: var(--white); line-height: 1;
+  }
+  .stat-num span { color: var(--sky); }
+  .stat-label { font-size: 13px; color: var(--gray); margin-top: 4px; }
+
+  /* ── SERVICES ── */
+  section { padding: 100px 5%; }
+  .section-tag {
+    font-size: 11px; font-weight: 500; color: var(--sky2);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 64px); letter-spacing: 2px; line-height: 1;
+    margin-bottom: 14px;
+  }
+  .section-sub { font-size: 16px; color: var(--gray); max-width: 460px; line-height: 1.7; margin-bottom: 56px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--navy2);
+    padding: 36px 32px;
+    transition: background 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sky), var(--sky2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: #151d30; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 10px;
+    background: rgba(30,144,255,0.1); border: 0.5px solid rgba(30,144,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+    font-size: 24px;
+  }
+  .service-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .service-card p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+  /* ── WHY US ── */
+  .why-section {
+    background: linear-gradient(135deg, #0d1526 0%, #0a1020 100%);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-visual {
+    position: relative; padding: 40px;
+  }
+  .big-circle {
+    width: 320px; height: 320px; border-radius: 50%;
+    border: 0.5px solid rgba(30,144,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; margin: auto;
+    animation: spin 20s linear infinite;
+  }
+  .big-circle::before {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 70%, rgba(30,144,255,0.4) 100%);
+    animation: spin 3s linear infinite;
+  }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .circle-inner {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(30,144,255,0.05);
+    border: 0.5px solid rgba(30,144,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    animation: spin 20s linear infinite reverse;
+    font-size: 72px;
+  }
+  .why-points { display: flex; flex-direction: column; gap: 28px; }
+  .why-point { display: flex; gap: 18px; align-items: flex-start; }
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--sky);
+    min-width: 44px; line-height: 1;
+  }
+  .why-point h4 { font-size: 16px; font-weight: 500; margin-bottom: 5px; }
+  .why-point p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 36px; left: 12%; right: 12%;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--sky), var(--sky), transparent);
+    opacity: 0.3;
+  }
+  .process-step { padding: 0 20px 0 0; text-align: left; }
+  .step-circle {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 1px solid rgba(30,144,255,0.3);
+    background: rgba(30,144,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 24px;
+    color: var(--sky); margin-bottom: 20px;
+    position: relative; z-index: 2;
+  }
+  .process-step h4 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .process-step p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .review-card {
+    background: var(--card-bg); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 28px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover { border-color: rgba(30,144,255,0.25); transform: translateY(-3px); }
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .review-text { font-size: 14px; color: var(--light); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(30,144,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500; color: var(--sky2);
+  }
+  .reviewer-name { font-size: 14px; font-weight: 500; }
+  .reviewer-loc { font-size: 12px; color: var(--gray); }
+
+  /* ── CTA ── */
+  .cta-section {
+    margin: 0 5% 80px;
+    background: linear-gradient(120deg, rgba(30,144,255,0.12) 0%, rgba(30,144,255,0.04) 100%);
+    border: 0.5px solid rgba(30,144,255,0.2);
+    border-radius: 20px; padding: 72px 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,144,255,0.12), transparent 70%);
+  }
+  .cta-text h2 { font-size: clamp(36px, 4vw, 52px); margin-bottom: 10px; }
+  .cta-text p { color: var(--gray); font-size: 15px; }
+  .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .phone-big {
+    font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px;
+    color: var(--white); text-decoration: none; transition: color 0.2s;
+  }
+  .phone-big:hover { color: var(--sky2); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 40px 5%;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { color: var(--gray); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 12px; color: var(--gray); }
+
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    h1 { font-size: clamp(52px, 12vw, 90px); }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .process-steps::before { display: none; }
+    nav ul { display: none; }
+    .cta-section { padding: 48px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Pro<span>Gutter</span></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+14408655667" class="nav-cta">Get Free Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Trusted Since 2010</div>
+    <h1>
+      GUTTER
+      <span class="line2">CLEANING</span>
+      <span class="line3">EXPERTS.</span>
+    </h1>
+    <p class="hero-sub">Professional gutter cleaning, repair, and guard installation. We protect your home from water damage — fast, clean, guaranteed.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.00 2.18 2 2 0 012 .00h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+        Call Now — Free Quote
+      </a>
+      <a href="#services" class="btn-ghost">See Our Services →</a>
+    </div>
+  </div>
+
+  <!-- 3D house SVG -->
+  <div class="hero-visual">
+    <svg class="house-3d" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e3a5f"/>
+          <stop offset="100%" stop-color="#0d1f36"/>
+        </linearGradient>
+        <linearGradient id="roofside" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0a1520"/>
+          <stop offset="100%" stop-color="#0d2040"/>
+        </linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a2744"/>
+          <stop offset="100%" stop-color="#111d35"/>
+        </linearGradient>
+        <linearGradient id="wallside" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0f1a2e"/>
+          <stop offset="100%" stop-color="#0a1220"/>
+        </linearGradient>
+        <linearGradient id="sky-glow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e90ff" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#38beff" stop-opacity="0.3"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ground shadow -->
+      <ellipse cx="250" cy="430" rx="160" ry="20" fill="rgba(0,0,0,0.3)"/>
+
+      <!-- House body front -->
+      <polygon points="110,280 110,420 310,420 310,280" fill="url(#wall)" stroke="rgba(30,144,255,0.2)" stroke-width="0.5"/>
+      <!-- House body side -->
+      <polygon points="310,280 310,420 390,390 390,260" fill="url(#wallside)" stroke="rgba(30,144,255,0.1)" stroke-width="0.5"/>
+
+      <!-- Roof front -->
+      <polygon points="90,280 210,160 310,280" fill="url(#roof)" stroke="rgba(30,144,255,0.3)" stroke-width="1"/>
+      <!-- Roof side -->
+      <polygon points="310,280 210,160 290,140 390,260" fill="url(#roofside)" stroke="rgba(30,144,255,0.2)" stroke-width="0.5"/>
+
+      <!-- Gutter front — highlighted in blue -->
+      <rect x="108" y="276" width="204" height="10" rx="3" fill="url(#sky-glow)" filter="url(#glow)" opacity="0.9"/>
+      <!-- Gutter side -->
+      <polygon points="312,276 312,286 392,256 392,246" fill="#1e90ff" opacity="0.5" filter="url(#glow)"/>
+
+      <!-- Downspout -->
+      <rect x="108" y="286" width="8" height="134" rx="2" fill="rgba(30,144,255,0.4)" filter="url(#glow)"/>
+      <rect x="108" y="414" width="20" height="8" rx="2" fill="rgba(30,144,255,0.3)"/>
+
+      <!-- Door -->
+      <rect x="185" y="340" width="55" height="80" rx="4" fill="#0a1220" stroke="rgba(30,144,255,0.15)" stroke-width="0.5"/>
+      <circle cx="231" cy="382" r="3" fill="rgba(30,144,255,0.5)"/>
+      <!-- Door arch -->
+      <path d="M185 355 Q212 330 240 355" fill="none" stroke="rgba(30,144,255,0.2)" stroke-width="1"/>
+
+      <!-- Windows front -->
+      <rect x="120" y="310" width="50" height="40" rx="3" fill="#0a1525" stroke="rgba(30,144,255,0.2)" stroke-width="0.5"/>
+      <line x1="145" y1="310" x2="145" y2="350" stroke="rgba(30,144,255,0.15)" stroke-width="0.5"/>
+      <line x1="120" y1="330" x2="170" y2="330" stroke="rgba(30,144,255,0.15)" stroke-width="0.5"/>
+      <!-- Window light glow -->
+      <rect x="121" y="311" width="23" height="18" rx="2" fill="rgba(30,144,255,0.08)"/>
+
+      <rect x="260" y="310" width="40" height="35" rx="3" fill="#0a1525" stroke="rgba(30,144,255,0.2)" stroke-width="0.5"/>
+      <line x1="280" y1="310" x2="280" y2="345" stroke="rgba(30,144,255,0.15)" stroke-width="0.5"/>
+      <line x1="260" y1="327" x2="300" y2="327" stroke="rgba(30,144,255,0.15)" stroke-width="0.5"/>
+
+      <!-- Side window -->
+      <rect x="330" y="295" width="40" height="35" rx="3" fill="#060d18" stroke="rgba(30,144,255,0.12)" stroke-width="0.5"/>
+
+      <!-- Roof ridge line -->
+      <line x1="210" y1="160" x2="290" y2="140" stroke="rgba(30,144,255,0.4)" stroke-width="1.5" filter="url(#glow)"/>
+
+      <!-- Water droplets animation -->
+      <circle cx="116" cy="430" r="4" fill="rgba(30,144,255,0.6)">
+        <animate attributeName="cy" values="420;450;420" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="116" cy="430" r="3" fill="rgba(30,144,255,0.4)">
+        <animate attributeName="cy" values="420;455;420" dur="2.5s" begin="0.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" begin="0.7s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Shine on gutter -->
+      <rect x="140" y="277" width="60" height="3" rx="1" fill="rgba(255,255,255,0.15)"/>
+
+      <!-- Stars/particles -->
+      <circle cx="60" cy="80" r="1.5" fill="#1e90ff" opacity="0.6"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="420" cy="100" r="1" fill="#38beff" opacity="0.5"><animate attributeName="opacity" values="0.5;0.1;0.5" dur="4s" begin="1s" repeatCount="indefinite"/></circle>
+      <circle cx="440" cy="200" r="1.5" fill="#1e90ff" opacity="0.4"><animate attributeName="opacity" values="0.4;0.1;0.4" dur="2.5s" begin="0.5s" repeatCount="indefinite"/></circle>
+      <circle cx="50" cy="200" r="1" fill="#38beff" opacity="0.5"><animate attributeName="opacity" values="0.5;0;0.5" dur="3.5s" begin="2s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">500<span>+</span></div>
+    <div class="stat-label">Homes Serviced</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5.0<span>★</span></div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">120<span>+</span></div>
+    <div class="stat-label">Verified Reviews</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">15<span>yr</span></div>
+    <div class="stat-label">In Business</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100<span>%</span></div>
+    <div class="stat-label">Satisfaction Guaranteed</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What We Do</div>
+  <h2>FULL-SERVICE<br>GUTTER CARE</h2>
+  <p class="section-sub">From a one-time cleaning to full guard installation — we handle everything your gutters need.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>Gutter Cleaning</h3>
+      <p>Complete debris removal, flush-through with water, and downspout check. Leaves no mess behind.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Gutter Repair</h3>
+      <p>Seal leaks, realign sagging sections, and fix loose brackets. We spot problems before they worsen.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>Gutter Guard Install</h3>
+      <p>Micro-mesh guards that keep debris out while letting rain flow freely. Clean gutters — forever.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <h3>Downspout Cleaning</h3>
+      <p>Fully clear underground drainage systems so water moves away from your foundation safely.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Roof Washing</h3>
+      <p>Soft wash treatment removes algae, moss, and black streaks without damaging your shingles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>Pressure Washing</h3>
+      <p>Driveways, siding, patios, and decks restored to like-new condition. Fast and effective.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="why-grid">
+    <div class="why-visual">
+      <div class="big-circle">
+        <div class="circle-inner">🏆</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Why Choose Us</div>
+      <h2>WE SHOW UP.<br>WE CLEAN UP.</h2>
+      <p class="section-sub">No shortcuts, no surprises. Just honest work at fair prices.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-num">01</div>
+          <div>
+            <h4>Same-week appointments</h4>
+            <p>We don't make you wait weeks. Most jobs are booked and done within 3–5 days.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Fully licensed & insured</h4>
+            <p>Every tech carries full liability coverage. You're protected — no ifs or buts.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">03</div>
+          <div>
+            <h4>Photo report after every job</h4>
+            <p>We send before and after photos so you know exactly what was done on your property.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">04</div>
+          <div>
+            <h4>Flat-rate pricing — no surprises</h4>
+            <p>Your quote is your price. We never add charges after the job is done.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag">How It Works</div>
+  <h2>BOOKED IN<br>MINUTES</h2>
+  <p class="section-sub" style="margin-bottom: 64px;">Getting your gutters cleaned has never been easier.</p>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-circle">01</div>
+      <h4>Call or text us</h4>
+      <p>Reach out anytime. We answer fast and ask a few quick questions about your home.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">02</div>
+      <h4>Get a flat quote</h4>
+      <p>We give you a firm price upfront — no "we'll let you know when we see it" vagueness.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">03</div>
+      <h4>We come to you</h4>
+      <p>Our team arrives on time, in uniform, with all the gear needed to do the job right.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">04</div>
+      <h4>Done and documented</h4>
+      <p>Photos sent, invoice issued, gutters flowing free. Easy as that.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background: #080e1c; border-top: 0.5px solid var(--border);">
+  <div class="section-tag">Customer Reviews</div>
+  <h2>WHAT HOMEOWNERS<br>ARE SAYING</h2>
+  <p class="section-sub" style="margin-bottom: 48px;">120 five-star reviews on Google and counting.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Showed up on time, cleaned everything out, and sent photos when done. Best gutter service I've used in 10 years of owning this house."</p>
+      <div class="reviewer">
+        <div class="avatar">JM</div>
+        <div>
+          <div class="reviewer-name">James M.</div>
+          <div class="reviewer-loc">Google Review · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Very reasonable rates for the level of service. They also spotted a small crack I didn't know about and patched it on the spot. Highly recommend."</p>
+      <div class="reviewer">
+        <div class="avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Sandra R.</div>
+          <div class="reviewer-loc">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Responsive, showed up on time, did quality work at a reasonable price. Gutters look brand new. Will definitely be calling again next season."</p>
+      <div class="reviewer">
+        <div class="avatar">DK</div>
+        <div>
+          <div class="reviewer-name">David K.</div>
+          <div class="reviewer-loc">Google Review · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-text">
+    <h2>READY FOR CLEAN<br>GUTTERS?</h2>
+    <p>Call now for a free, no-obligation quote. Same-week service available.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:+14408655667" class="phone-big">📞 (440) 865-5667</a>
+    <a href="#contact" class="btn-primary" style="margin-left: 16px;">Get Free Quote</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Pro<span>Gutter</span></a>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#process">How it works</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 ProGutter. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
